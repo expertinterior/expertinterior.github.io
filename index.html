@@ -81,6 +81,16 @@
       <a href="#contact">Contact</a>
     </nav>
   </header>
+  
+  <div class="hero">
+    <div id="hero-slides"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-text">
+      <h2>Spaces designed around the way you live and work</h2>
+      <p>Interior and exterior design for homes and offices.</p>
+      <a class="btn" href="#contact">Get Quotation</a>
+    </div>
+  </div>
 
   <div class="hero">
     <h2>Spaces designed around the way you live and work</h2>
@@ -238,7 +248,35 @@
       if (!msg) { msg = 'Hello Expert Interior, I would like to know more about your services.'; }
       window.open('https://wa.me/917004763857?text=' + encodeURIComponent(msg), '_blank');
     }
+     (function () {
+      var box = document.getElementById('hero-slides');
+      var slides = [];
+      var shown = 0;
+      for (var i = 1; i <= 10; i++) {
+        (function (n) {
+          var test = new Image();
+          test.onload = function () {
+            var d = document.createElement('div');
+            d.className = 'hero-slide';
+            d.style.backgroundImage = "url('hero" + n + ".jpg')";
+            box.appendChild(d);
+            slides.push(d);
+            if (slides.length === 1) { d.classList.add('on'); }
+          };
+          test.src = 'hero' + n + '.jpg';
+        })(i);
+      }
+      setInterval(function () {
+        if (slides.length < 2) { return; }
+        slides[shown].classList.remove('on');
+        shown = (shown + 1) % slides.length;
+        slides[shown].classList.add('on');
+      }, 5000);
+    })();
   </script>
+
+ 
+          
 
 </body>
 </html>
