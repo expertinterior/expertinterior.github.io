@@ -110,6 +110,20 @@
   font-size: 20px;
   margin-bottom: 10px;
 }
+    #svc-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.88); z-index: 1100; overflow-y: auto; padding: 20px; }
+#svc-box { max-width: 720px; margin: 20px auto; background: #fff; border-radius: 10px; overflow: hidden; position: relative; }
+#svc-close { position: absolute; top: 8px; right: 14px; font-size: 2rem; color: #fff; cursor: pointer; z-index: 5; text-shadow: 0 1px 6px rgba(0,0,0,0.8); line-height: 1; }
+#svc-stage { position: relative; background: #111; }
+#svc-img { width: 100%; max-height: 440px; object-fit: contain; display: block; }
+.svc-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.55); color: #fff; border: none; font-size: 1.8rem; width: 44px; height: 54px; cursor: pointer; border-radius: 4px; }
+#svc-prev { left: 8px; }
+#svc-next { right: 8px; }
+#svc-count { position: absolute; bottom: 8px; right: 12px; background: rgba(0,0,0,0.6); color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.85rem; }
+#svc-info { padding: 20px 24px 26px; }
+#svc-info h4 { font-size: 1.4rem; color: #1f2a33; margin-bottom: 10px; }
+#svc-info p { font-size: 1rem; line-height: 1.7; }
+#svc-info .svc-cta { display: inline-block; margin-top: 16px; background: #e0b36a; color: #1f2a33; padding: 11px 24px; text-decoration: none; font-weight: bold; border-radius: 4px; }
+.card { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -276,7 +290,23 @@
   </section>
 
   <footer>&copy; 2026 Expert Interior. All rights reserved.</footer>
-
+<div id="svc-modal">
+  <div id="svc-box">
+    <span id="svc-close">&times;</span>
+    <div id="svc-stage">
+      <img id="svc-img" src="" alt="">
+      <button class="svc-arrow" id="svc-prev" type="button" aria-label="Previous">&#10094;</button>
+      <button class="svc-arrow" id="svc-next" type="button" aria-label="Next">&#10095;</button>
+      <div id="svc-count"></div>
+    </div>
+    <div id="svc-info">
+      <h4 id="svc-title"></h4>
+      <p id="svc-desc"></p>
+      <a class="svc-cta" href="#contact">Get Quotation</a>
+    </div>
+  </div>
+</div>
+  
   <div id="lightbox" onclick="this.style.display='none'"><img id="lightbox-img" src="" alt="Project photo"></div>
 
   <div class="float-wrap">
@@ -345,6 +375,107 @@
         slides[shown].classList.add('on');
       }, 5000);
     })();
+    var SERVICES = {
+  'Home Interiors': { slug: 'home-interior', count: 6, desc: 'Hum aapke poore ghar ka interior aapke swad aur budget ke hisaab se plan karte hain. Shuruaat mein hum ghar ka naap lete hain aur aapse baat karke samajhte hain ki aap kaise rehte hain. Phir 3D design banakar dikhate hain, taaki kaam shuru hone se pehle aap poora ghar dekh sakein. Saamaan, finish aur rang aapki pasand se chune jaate hain, aur kaam samay par aur tay budget mein poora hota hai.' },
+  'Home Exterior': { slug: 'home-exterior', count: 6, desc: 'Ghar ka baahri roop pehli nazar mein hi bahut kuch kehta hai. Hum deewaron, rangon, entrance aur gate tak poore baahri hisse ko soch-samajhkar sajate hain. Mausam ki maar jhelne wale paint aur material istemaal hote hain, taaki ghar saalon tak naya dikhe. Bahar ki roshni ka bhi dhyaan rakha jaata hai.' },
+  'Exterior Facade': { slug: 'exterior-facade', count: 6, desc: 'Facade aur elevation aapki building ki pehchaan bante hain. Hum ghar, dukaan ya office ke liye aise elevation design karte hain jo door se alag dikhein. Isme cladding, texture, roshni aur rangon ka mel shamil hai. Design pehle 3D mein dikhaya jaata hai, phir kaam hota hai.' },
+  'Modular Kitchen': { slug: 'modular-kitchen', count: 6, desc: 'Hum aise modular kitchen banate hain jinmein kaam karna aasaan ho aur safai mein kam mehnat lage. Storage ke liye cabinet, drawer aur corner unit aapki rasoi ke naap ke hisaab se bante hain. L shape, U shape, straight aur island, har tarah ka layout milta hai. Mazboot hardware aur tikaau finish istemaal hoti hai.' },
+  'Wardrobe': { slug: 'wardrobe', count: 6, desc: 'Aapke kamre ke naap ke hisaab se bane custom wardrobe, jinmein har kapde, joote aur saamaan ke liye alag jagah hoti hai. Sliding aur hinge, dono tarah ke darwaze milte hain. Andar ke khaanon, drawer, light aur sheeshe ka design aapki zaroorat se tay hota hai.' },
+  'Living Room': { slug: 'living-room', count: 6, desc: 'Living room woh jagah hai jahan parivaar aur mehmaan saath baithte hain, isliye yahan garmjoshi aur aaraam sabse zaroori hai. Hum baithne ki jagah, deewar ki sajaavat, paneling, lighting aur rangon ka sahi mel banate hain. Kamra khula aur saleeqedaar dikhe, is baat ka poora dhyaan rakha jaata hai.' },
+  'Bedroom': { slug: 'bedroom', count: 6, desc: 'Bedroom mein shaanti aur achhi neend sabse zaroori hai. Hum narm roshni, aaramdaayak bed aur headboard, side table aur wardrobe ka aisa mel banate hain jo kamre ko sukoon bhara bana de. Rang aur material aapki pasand se chune jaate hain.' },
+  'Bathroom': { slug: 'bathroom', count: 6, desc: 'Saaf-suthre, aadhunik bathroom, jinmein lambe samay tak chalne wali fitting lagti hai. Tile, sanitary ware, nal, shower aur waterproofing ka kaam bharose ke saath hota hai. Jagah chhoti ho ya badi, hum uska poora istemaal karte hain.' },
+  'False Ceiling': { slug: 'false-ceiling', count: 6, desc: 'False ceiling se kamre ki shakl badal jaati hai. Hum gypsum aur POP ki stylish ceiling banate hain, jisme cove, spot aur panel light ka aisa plan hota hai jo poore kamre ko nikhaar de. Bijli ki wiring aur finishing saaf-suthri rehti hai.' },
+  'TV Unit': { slug: 'tv-unit', count: 6, desc: 'Saleeqedaar TV unit, jisme TV, set-top box, speaker aur sajaavat ke saamaan, sabke liye jagah ho. Back panel, shelf, drawer aur light ka design aapki deewar aur pasand ke hisaab se banta hai. Taaren chhupi rehti hain, isliye sab saaf dikhta hai.' },
+};
+    Object.assign(SERVICES, {
+  'Pooja Room': { slug: 'pooja-room', count: 6, desc: 'Pooja ghar ya mandir ghar ka sabse pavitra kona hota hai. Hum use shaant, saaf aur shraddha bhara banate hain, jisme murtiyon, diyon, pooja ke saamaan aur ghanti ke liye sahi jagah ho. Lakdi, marble ya Corian, aapki pasand ka material istemaal hota hai. Vastu ka bhi dhyaan rakha jaata hai.' },
+  'Kids Room': { slug: 'kids-room', count: 6, desc: 'Bachchon ka kamra mazedaar bhi ho aur surakshit bhi. Hum padhai ki table, khelne ki jagah, khilaunon ka storage aur bistar ka aisa design banate hain jisme nukile kone na hon aur bachcha aaram se bada ho sake. Rang aur theme bachche ki pasand se chuni jaati hai.' },
+  'Tiles': { slug: 'tiles', count: 6, desc: 'Farsh aur deewar ki tile ka kaam saaf aur barabar finishing ke saath hota hai. Hum naap, level aur jodon ka poora dhyaan rakhte hain, taaki tile saalon tak tikee rahe. Wall tile, floor tile aur bade size ki vitrified tile, sabka anubhav hai.' },
+  'Marble Work': { slug: 'marble-work', count: 6, desc: 'Marble ki farsh aur cladding ghar ko shaandaar, chamakdaar roop deti hai. Hum achhe patthar ki chhantai, bichhai, ghisai aur polish ka poora kaam karte hain. Seedhiyon, farsh, deewar aur counter, har jagah safai se kaam hota hai.' },
+  'Epoxy Flooring': { slug: 'epoxy-flooring', count: 6, desc: 'Epoxy flooring bina jod wali, chamakdaar aur bahut mazboot farsh hai. Yeh ghar, dukaan, showroom, office aur garage, har jagah kaam aati hai. Saaf karna aasaan hai, daag nahi pakadti aur saalon chalti hai. Rang aur finish aapki pasand se chune jaate hain.' },
+  'Painting': { slug: 'painting', count: 6, desc: 'Ghar ke andar aur bahar ka saaf-suthra painting ka kaam, aapke chune rangon mein. Hum deewar ki taiyaari, putty, primer aur finish coat, sab kuch baareeki se karte hain. Texture, designer wall aur waterproof paint bhi lagate hain.' },
+  'Lighting': { slug: 'lighting', count: 6, desc: 'Sahi roshni kamre ka mood tay karti hai aur bijli bhi bachati hai. Hum har kamre ke hisaab se light ka plan banate hain, jisme main light, cove light, spot aur sajaavti lights shamil hoti hain. LED ka istemaal hota hai, taaki bill kam aaye.' },
+  'Furniture': { slug: 'furniture', count: 6, desc: 'Aapki jagah aur pasand ke hisaab se bana custom furniture. Bed, sofa, dining table, study table aur storage, sab naap ke anusaar banta hai, isliye jagah zaaya nahi hoti. Mazboot lakdi, achha hardware aur saaf finish ka dhyaan rakha jaata hai.' },
+  'Office Interiors': { slug: 'office-interior', count: 6, desc: 'Aapki team ke liye kaam ki, achhi dikhne wali jagah. Hum workstation, cabin, meeting room, reception aur storage ka aisa layout banate hain jisme kaam aasaani se chale. Roshni, hawa aur baithne ka aaraam, teeno ka dhyaan rehta hai. Kaam samay par aur budget mein poora hota hai.' },
+  'Home Automation': { slug: 'home-automation', count: 6, desc: 'Smart home control se light, pankhe, parde aur bahut kuch phone ya awaaz se chalaiye. Hum switch, sensor aur app ka aisa setup lagate hain jo aapke ghar ke hisaab se kaam kare. Bijli ki bachat hoti hai aur ghar zyaada aaramdaayak banta hai.' }
+});
+
+(function () {
+  var modal = document.getElementById('svc-modal');
+  var img = document.getElementById('svc-img');
+  var titleEl = document.getElementById('svc-title');
+  var descEl = document.getElementById('svc-desc');
+  var countEl = document.getElementById('svc-count');
+  var photos = [];
+  var idx = 0;
+
+  function show() {
+    if (!photos.length) { return; }
+    img.src = photos[idx];
+    countEl.textContent = (idx + 1) + ' / ' + photos.length;
+  }
+
+  function openService(name) {
+    var s = SERVICES[name];
+    if (!s) { return; }
+    titleEl.textContent = name;
+    descEl.textContent = s.desc;
+    photos = [];
+    idx = 0;
+    var pending = s.count;
+    for (var i = 1; i <= s.count; i++) {
+      (function (n) {
+        var t = new Image();
+        var url = s.slug + '-' + n + '.jpg';
+        t.onload = function () {
+          photos[n - 1] = url;
+          done();
+        };
+        t.onerror = function () { done(); };
+        t.src = url;
+      })(i);
+    }
+    function done() {
+      pending--;
+      if (pending === 0) {
+        photos = photos.filter(Boolean);
+        if (!photos.length) { photos = [s.slug + '.jpg']; }
+        show();
+        document.querySelector('#svc-prev').style.display = photos.length > 1 ? 'block' : 'none';
+        document.querySelector('#svc-next').style.display = photos.length > 1 ? 'block' : 'none';
+        countEl.style.display = photos.length > 1 ? 'block' : 'none';
+      }
+    }
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      openService(card.querySelector('h4').textContent.trim());
+    });
+  });
+
+  document.getElementById('svc-prev').onclick = function () {
+    idx = (idx - 1 + photos.length) % photos.length; show();
+  };
+  document.getElementById('svc-next').onclick = function () {
+    idx = (idx + 1) % photos.length; show();
+  };
+  document.getElementById('svc-close').onclick = closeModal;
+  modal.addEventListener('click', function (e) { if (e.target === modal) { closeModal(); } });
+  document.addEventListener('keydown', function (e) {
+    if (modal.style.display !== 'block') { return; }
+    if (e.key === 'Escape') { closeModal(); }
+    if (e.key === 'ArrowLeft') { document.getElementById('svc-prev').click(); }
+    if (e.key === 'ArrowRight') { document.getElementById('svc-next').click(); }
+  });
+})();
   </script>
 
  
