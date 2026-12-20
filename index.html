@@ -447,10 +447,16 @@
       }
     }
     modal.style.display = 'block';
+    if (!(history.state && history.state.svc)) { history.pushState({ svc: true }, ''); }
     document.body.style.overflow = 'hidden';
   }
 
-  function closeModal() {
+  function closeModal(fromPop) {
+  if (modal.style.display !== 'block') { return; }
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+  if (!fromPop && history.state && history.state.svc) { history.back(); }
+}
     modal.style.display = 'none';
     document.body.style.overflow = '';
   }
@@ -467,7 +473,8 @@
   document.getElementById('svc-next').onclick = function () {
     idx = (idx + 1) % photos.length; show();
   };
-  document.getElementById('svc-close').onclick = closeModal;
+  document.getElementById('svc-close').onclick = function () { closeModal(false); };
+window.addEventListener('popstate', function () { closeModal(true); });
   modal.addEventListener('click', function (e) { if (e.target === modal) { closeModal(); } });
   document.addEventListener('keydown', function (e) {
     if (modal.style.display !== 'block') { return; }
