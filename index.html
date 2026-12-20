@@ -32,6 +32,9 @@
     .enquiry label { display: block; margin: 12px 0 4px; font-weight: bold; }
     .enquiry input, .enquiry select, .enquiry textarea { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 4px; font-size: 1rem; }
     .enquiry button { margin-top: 16px; width: 100%; background: #e0b36a; color: #1f2a33; padding: 12px; border: none; font-size: 1rem; font-weight: bold; border-radius: 4px; cursor: pointer; }
+    .gallery img { cursor: pointer; }
+    #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; }
+    #lightbox img { max-width: 94%; max-height: 90%; border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -125,6 +128,16 @@
   </section>
 
   <footer>&copy; 2026 Expert Interior. All rights reserved.</footer>
+
+  <div id="lightbox" onclick="this.style.display='none'"><img id="lightbox-img" src="" alt="Project photo"></div>
+  <script>
+    document.querySelectorAll('.gallery img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').style.display = 'flex';
+      });
+    });
+  </script>
 
 </body>
 </html>
