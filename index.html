@@ -11,20 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, Helvetica, sans-se…
-[12:46 am, 21/12/2026] 🌹🌹🌹🌹🌹🌹: <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Expert Interior | Interior and Exterior Design</title>
-  <meta name="description" content="Expert Interior, Your Vision, Our Expertise. Beautiful homes and offices, inside and out.">
-  <link rel="icon" href="image_1776853353456.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; line-height: 1.6; }
     header { background: #1f2a33; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 14px; }
@@ -394,12 +380,16 @@
         descEl.textContent = s.desc;
         photos = [];
         idx = 0;
-        var pending = s.count;
+        var pending = s.count + 1;
+        var t0 = new Image();
+        t0.onload = function () { photos[0] = s.slug + '.jpg'; done(); };
+        t0.onerror = function () { done(); };
+        t0.src = s.slug + '.jpg';
         for (var i = 1; i <= s.count; i++) {
           (function (n) {
             var t = new Image();
             var url = s.slug + '-' + n + '.jpg';
-            t.onload = function () { photos[n - 1] = url; done(); };
+            t.onload = function () { photos[n] = url; done(); };
             t.onerror = function () { done(); };
             t.src = url;
           })(i);
