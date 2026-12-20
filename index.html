@@ -28,6 +28,10 @@
     footer { background: #1f2a33; color: #ccc; text-align: center; padding: 20px; font-size: 0.9rem; } 
     .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 6px; }
+    enquiry { max-width: 520px; margin: 24px auto 0; text-align: left; }
+    .enquiry label { display: block; margin: 12px 0 4px; font-weight: bold; }
+    .enquiry input, .enquiry select, .enquiry textarea { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 4px; font-size: 1rem; }
+    .enquiry button { margin-top: 16px; width: 100%; background: #e0b36a; color: #1f2a33; padding: 12px; border: none; font-size: 1rem; font-weight: bold; border-radius: 4px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -76,6 +80,31 @@
     <p>Phone: 7004763857</p>
     <p>Email: expertinterior05@gmail.com</p>
     <p>Address: India</p>
+    <form class="enquiry" action="https://formspree.io/f/xnpvbkkz" method="POST">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="phone">Phone number</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="work">What work do you need?</label>
+      <select id="work" name="work">
+        <option>Home interior</option>
+        <option>Turnkey project</option>
+        <option>Office interior</option>
+        <option>Exterior design</option>
+        <option>Home automation</option>
+        <option>Something else</option>
+      </select>
+
+      <label for="budget">Your budget</label>
+      <input type="text" id="budget" name="budget" placeholder="For example, 5 lakh">
+
+      <label for="details">Anything else we should know?</label>
+      <textarea id="details" name="details" rows="3"></textarea>
+
+      <button type="submit">Send enquiry</button>
+    </form>
   </section>
 
   <footer>&copy; 2026 Expert Interior. All rights reserved.</footer>
