@@ -126,21 +126,21 @@
       <div class="card"><img class="photo" src="tv-unit.jpg" alt="TV Unit" onerror="this.style.visibility='hidden'"><div class="txt"><h4>TV Unit</h4><p>Neat TV units with space for everything you need.</p></div></div>
       <div class="card"><img class="photo" src="pooja-room.jpg" alt="Pooja Room" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Pooja Room</h4><p>Peaceful pooja rooms and mandirs, made with devotion.</p></div></div>
       <div class="card"><img class="photo" src="kids-room.jpg" alt="Kids Room" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Kids Room</h4><p>Fun, safe rooms for study and play.</p></div></div>
-      <div class="card"><img class="photo" src="tiles.jpg" alt="Tiles" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Tiles</h4><p>Floor and wall tile work with clean, even finishing.</p></div></div>
-      <div class="card"><img class="photo" src="marble-work.jpg" alt="Marble Work" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Marble Work</h4><p>Marble flooring and cladding with a rich, polished look.</p></div></div>
+      <div class="card"><img class="photo" src="flooring.jpg" alt="Flooring" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='flooring-1.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='tiles.jpg';}else if(this.dataset.t==='2'){this.dataset.t='3';this.src='marble-work.jpg';}else{this.style.visibility='hidden';}"><div class="txt"><h4>Flooring</h4><p>Tiles, marble and stone flooring with clean, polished finishing.</p></div></div>
       <div class="card"><img class="photo" src="epoxy-flooring.jpg" alt="Epoxy Flooring" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Epoxy Flooring</h4><p>Seamless, glossy, tough floors for homes, shops and offices.</p></div></div>
-      <div class="card"><img class="photo" src="painting.jpg" alt="Painting" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Painting</h4><p>Neat interior and exterior painting in colours you choose.</p></div></div>
+      <div class="card"><img class="photo" src="wall-paneling.jpg" alt="Wall Paneling" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='wall-paneling-1.jpg';}else if(this.dataset.t==='1'){this.dataset.t='2';this.src='painting.jpg';}else{this.style.visibility='hidden';}"><div class="txt"><h4>Wall Paneling</h4><p>Elegant wall panels that give your rooms depth and character.</p></div></div>
       <div class="card"><img class="photo" src="lighting.jpg" alt="Lighting" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Lighting</h4><p>Lighting plans that set the mood and save power.</p></div></div>
       <div class="card"><img class="photo" src="furniture.jpg" alt="Furniture" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Furniture</h4><p>Custom furniture made to fit your space and style.</p></div></div>
       <div class="card"><img class="photo" src="office-interior.jpg" alt="Office Interiors" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Office Interiors</h4><p>Practical, good-looking workspaces for your team.</p></div></div>
       <div class="card"><img class="photo" src="home-automation.jpg" alt="Home Automation" onerror="this.style.visibility='hidden'"><div class="txt"><h4>Home Automation</h4><p>Smart home controls for lights, fans, curtains and more.</p></div></div>
+      <div class="card"><img class="photo" src="home-construction.jpg" alt="Home Construction" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='home-construction-1.jpg';}else{this.style.visibility='hidden';}"><div class="txt"><h4>Home Construction</h4><p>Complete home construction, from foundation to finishing, built to last.</p></div></div>
     </div>
   </section>
 
   <div class="alt" id="about">
     <section class="inner">
       <h3>About Us</h3>
-      <p style="text-align:center;">Expert Interior has been creating beautiful, practical homes since 2017. From our head office in Dhanbad, we serve clients across Dhanbad, Bihar, Jharkhand, Muzaffarpur, Patna and Kolkata. We specialise in home interiors and complete turnkey projects, and we also design smart home automation. Whatever the project, we promise three things: work delivered on time, within your budget, and with quality you can see and feel.</p>
+      <p style="text-align:center;">Expert Interior has been creating beautiful, practical homes since 2017. From our head office in Dhanbad, we serve clients across Dhanbad, Bihar, Jharkhand, Muzaffarpur, Patna and Kolkata. We specialise in home interiors and complete turnkey projects, and we also design smart home automation and handle home construction. Whatever the project, we promise three things: work delivered on time, within your budget, and with quality you can see and feel.</p>
     </section>
   </div>
 
@@ -211,10 +211,11 @@
         <option>Lighting</option>
         <option>Flooring</option>
         <option>Epoxy flooring</option>
-        <option>Painting</option>
+        <option>Wall paneling</option>
         <option>Office interior</option>
         <option>Exterior design</option>
         <option>Home automation</option>
+        <option>Home construction</option>
         <option>Something else</option>
       </select>
 
@@ -334,28 +335,27 @@
     })();
 
     var SERVICES = {
-      'Home Interiors': { slug: 'home-interior', count: 6, desc: 'Hum aapke poore ghar ka interior aapke swad aur budget ke hisaab se plan karte hain. Shuruaat mein hum ghar ka naap lete hain aur aapse baat karke samajhte hain ki aap kaise rehte hain. Phir 3D design banakar dikhate hain, taaki kaam shuru hone se pehle aap poora ghar dekh sakein. Saamaan, finish aur rang aapki pasand se chune jaate hain, aur kaam samay par aur tay budget mein poora hota hai.' },
-      'Home Exterior': { slug: 'home-exterior', count: 6, desc: 'Ghar ka baahri roop pehli nazar mein hi bahut kuch kehta hai. Hum deewaron, rangon, entrance aur gate tak poore baahri hisse ko soch-samajhkar sajate hain. Mausam ki maar jhelne wale paint aur material istemaal hote hain, taaki ghar saalon tak naya dikhe. Bahar ki roshni ka bhi dhyaan rakha jaata hai.' },
-      'Exterior Facade': { slug: 'exterior-facade', count: 6, desc: 'Facade aur elevation aapki building ki pehchaan bante hain. Hum ghar, dukaan ya office ke liye aise elevation design karte hain jo door se alag dikhein. Isme cladding, texture, roshni aur rangon ka mel shamil hai. Design pehle 3D mein dikhaya jaata hai, phir kaam hota hai.' },
-      'Modular Kitchen': { slug: 'modular-kitchen', count: 6, desc: 'Hum aise modular kitchen banate hain jinmein kaam karna aasaan ho aur safai mein kam mehnat lage. Storage ke liye cabinet, drawer aur corner unit aapki rasoi ke naap ke hisaab se bante hain. L shape, U shape, straight aur island, har tarah ka layout milta hai. Mazboot hardware aur tikaau finish istemaal hoti hai.' },
-      'Wardrobe': { slug: 'wardrobe', count: 6, desc: 'Aapke kamre ke naap ke hisaab se bane custom wardrobe, jinmein har kapde, joote aur saamaan ke liye alag jagah hoti hai. Sliding aur hinge, dono tarah ke darwaze milte hain. Andar ke khaanon, drawer, light aur sheeshe ka design aapki zaroorat se tay hota hai.' },
-      'Living Room': { slug: 'living-room', count: 6, desc: 'Living room woh jagah hai jahan parivaar aur mehmaan saath baithte hain, isliye yahan garmjoshi aur aaraam sabse zaroori hai. Hum baithne ki jagah, deewar ki sajaavat, paneling, lighting aur rangon ka sahi mel banate hain. Kamra khula aur saleeqedaar dikhe, is baat ka poora dhyaan rakha jaata hai.' },
-      'Bedroom': { slug: 'bedroom', count: 6, desc: 'Bedroom mein shaanti aur achhi neend sabse zaroori hai. Hum narm roshni, aaramdaayak bed aur headboard, side table aur wardrobe ka aisa mel banate hain jo kamre ko sukoon bhara bana de. Rang aur material aapki pasand se chune jaate hain.' },
-      'Bathroom': { slug: 'bathroom', count: 6, desc: 'Saaf-suthre, aadhunik bathroom, jinmein lambe samay tak chalne wali fitting lagti hai. Tile, sanitary ware, nal, shower aur waterproofing ka kaam bharose ke saath hota hai. Jagah chhoti ho ya badi, hum uska poora istemaal karte hain.' },
-      'False Ceiling': { slug: 'false-ceiling', count: 6, desc: 'False ceiling se kamre ki shakl badal jaati hai. Hum gypsum aur POP ki stylish ceiling banate hain, jisme cove, spot aur panel light ka aisa plan hota hai jo poore kamre ko nikhaar de. Bijli ki wiring aur finishing saaf-suthri rehti hai.' },
-      'TV Unit': { slug: 'tv-unit', count: 6, desc: 'Saleeqedaar TV unit, jisme TV, set-top box, speaker aur sajaavat ke saamaan, sabke liye jagah ho. Back panel, shelf, drawer aur light ka design aapki deewar aur pasand ke hisaab se banta hai. Taaren chhupi rehti hain, isliye sab saaf dikhta hai.' }
+      'Home Interiors': { slug: 'home-interior', count: 10, desc: 'Hum aapke poore ghar ka interior aapke swad aur budget ke hisaab se plan karte hain. Shuruaat mein hum ghar ka naap lete hain aur aapse baat karke samajhte hain ki aap kaise rehte hain. Phir 3D design banakar dikhate hain, taaki kaam shuru hone se pehle aap poora ghar dekh sakein. Saamaan, finish aur rang aapki pasand se chune jaate hain, aur kaam samay par aur tay budget mein poora hota hai.' },
+      'Home Exterior': { slug: 'home-exterior', count: 10, desc: 'Ghar ka baahri roop pehli nazar mein hi bahut kuch kehta hai. Hum deewaron, rangon, entrance aur gate tak poore baahri hisse ko soch-samajhkar sajate hain. Mausam ki maar jhelne wale paint aur material istemaal hote hain, taaki ghar saalon tak naya dikhe. Bahar ki roshni ka bhi dhyaan rakha jaata hai.' },
+      'Exterior Facade': { slug: 'exterior-facade', count: 10, desc: 'Facade aur elevation aapki building ki pehchaan bante hain. Hum ghar, dukaan ya office ke liye aise elevation design karte hain jo door se alag dikhein. Isme cladding, texture, roshni aur rangon ka mel shamil hai. Design pehle 3D mein dikhaya jaata hai, phir kaam hota hai.' },
+      'Modular Kitchen': { slug: 'modular-kitchen', count: 10, desc: 'Hum aise modular kitchen banate hain jinmein kaam karna aasaan ho aur safai mein kam mehnat lage. Storage ke liye cabinet, drawer aur corner unit aapki rasoi ke naap ke hisaab se bante hain. L shape, U shape, straight aur island, har tarah ka layout milta hai. Mazboot hardware aur tikaau finish istemaal hoti hai.' },
+      'Wardrobe': { slug: 'wardrobe', count: 10, desc: 'Aapke kamre ke naap ke hisaab se bane custom wardrobe, jinmein har kapde, joote aur saamaan ke liye alag jagah hoti hai. Sliding aur hinge, dono tarah ke darwaze milte hain. Andar ke khaanon, drawer, light aur sheeshe ka design aapki zaroorat se tay hota hai.' },
+      'Living Room': { slug: 'living-room', count: 10, desc: 'Living room woh jagah hai jahan parivaar aur mehmaan saath baithte hain, isliye yahan garmjoshi aur aaraam sabse zaroori hai. Hum baithne ki jagah, deewar ki sajaavat, paneling, lighting aur rangon ka sahi mel banate hain. Kamra khula aur saleeqedaar dikhe, is baat ka poora dhyaan rakha jaata hai.' },
+      'Bedroom': { slug: 'bedroom', count: 10, desc: 'Bedroom mein shaanti aur achhi neend sabse zaroori hai. Hum narm roshni, aaramdaayak bed aur headboard, side table aur wardrobe ka aisa mel banate hain jo kamre ko sukoon bhara bana de. Rang aur material aapki pasand se chune jaate hain.' },
+      'Bathroom': { slug: 'bathroom', count: 10, desc: 'Saaf-suthre, aadhunik bathroom, jinmein lambe samay tak chalne wali fitting lagti hai. Tile, sanitary ware, nal, shower aur waterproofing ka kaam bharose ke saath hota hai. Jagah chhoti ho ya badi, hum uska poora istemaal karte hain.' },
+      'False Ceiling': { slug: 'false-ceiling', count: 10, desc: 'False ceiling se kamre ki shakl badal jaati hai. Hum gypsum aur POP ki stylish ceiling banate hain, jisme cove, spot aur panel light ka aisa plan hota hai jo poore kamre ko nikhaar de. Bijli ki wiring aur finishing saaf-suthri rehti hai.' },
+      'TV Unit': { slug: 'tv-unit', count: 10, desc: 'Saleeqedaar TV unit, jisme TV, set-top box, speaker aur sajaavat ke saamaan, sabke liye jagah ho. Back panel, shelf, drawer aur light ka design aapki deewar aur pasand ke hisaab se banta hai. Taaren chhupi rehti hain, isliye sab saaf dikhta hai.' }
     };
     Object.assign(SERVICES, {
-      'Pooja Room': { slug: 'pooja-room', count: 6, desc: 'Pooja ghar ya mandir ghar ka sabse pavitra kona hota hai. Hum use shaant, saaf aur shraddha bhara banate hain, jisme murtiyon, diyon, pooja ke saamaan aur ghanti ke liye sahi jagah ho. Lakdi, marble ya Corian, aapki pasand ka material istemaal hota hai. Vastu ka bhi dhyaan rakha jaata hai.' },
-      'Kids Room': { slug: 'kids-room', count: 6, desc: 'Bachchon ka kamra mazedaar bhi ho aur surakshit bhi. Hum padhai ki table, khelne ki jagah, khilaunon ka storage aur bistar ka aisa design banate hain jisme nukile kone na hon aur bachcha aaram se bada ho sake. Rang aur theme bachche ki pasand se chuni jaati hai.' },
-      'Tiles': { slug: 'tiles', count: 6, desc: 'Farsh aur deewar ki tile ka kaam saaf aur barabar finishing ke saath hota hai. Hum naap, level aur jodon ka poora dhyaan rakhte hain, taaki tile saalon tak tikee rahe. Wall tile, floor tile aur bade size ki vitrified tile, sabka anubhav hai.' },
-      'Marble Work': { slug: 'marble-work', count: 6, desc: 'Marble ki farsh aur cladding ghar ko shaandaar, chamakdaar roop deti hai. Hum achhe patthar ki chhantai, bichhai, ghisai aur polish ka poora kaam karte hain. Seedhiyon, farsh, deewar aur counter, har jagah safai se kaam hota hai.' },
-      'Epoxy Flooring': { slug: 'epoxy-flooring', count: 6, desc: 'Epoxy flooring bina jod wali, chamakdaar aur bahut mazboot farsh hai. Yeh ghar, dukaan, showroom, office aur garage, har jagah kaam aati hai. Saaf karna aasaan hai, daag nahi pakadti aur saalon chalti hai. Rang aur finish aapki pasand se chune jaate hain.' },
-      'Painting': { slug: 'painting', count: 6, desc: 'Ghar ke andar aur bahar ka saaf-suthra painting ka kaam, aapke chune rangon mein. Hum deewar ki taiyaari, putty, primer aur finish coat, sab kuch baareeki se karte hain. Texture, designer wall aur waterproof paint bhi lagate hain.' },
-      'Lighting': { slug: 'lighting', count: 6, desc: 'Sahi roshni kamre ka mood tay karti hai aur bijli bhi bachati hai. Hum har kamre ke hisaab se light ka plan banate hain, jisme main light, cove light, spot aur sajaavti lights shamil hoti hain. LED ka istemaal hota hai, taaki bill kam aaye.' },
-      'Furniture': { slug: 'furniture', count: 6, desc: 'Aapki jagah aur pasand ke hisaab se bana custom furniture. Bed, sofa, dining table, study table aur storage, sab naap ke anusaar banta hai, isliye jagah zaaya nahi hoti. Mazboot lakdi, achha hardware aur saaf finish ka dhyaan rakha jaata hai.' },
-      'Office Interiors': { slug: 'office-interior', count: 6, desc: 'Aapki team ke liye kaam ki, achhi dikhne wali jagah. Hum workstation, cabin, meeting room, reception aur storage ka aisa layout banate hain jisme kaam aasaani se chale. Roshni, hawa aur baithne ka aaraam, teeno ka dhyaan rehta hai. Kaam samay par aur budget mein poora hota hai.' },
-      'Home Automation': { slug: 'home-automation', count: 6, desc: 'Smart home control se light, pankhe, parde aur bahut kuch phone ya awaaz se chalaiye. Hum switch, sensor aur app ka aisa setup lagate hain jo aapke ghar ke hisaab se kaam kare. Bijli ki bachat hoti hai aur ghar zyaada aaramdaayak banta hai.' }
+      'Pooja Room': { slug: 'pooja-room', count: 10, desc: 'Pooja ghar ya mandir ghar ka sabse pavitra kona hota hai. Hum use shaant, saaf aur shraddha bhara banate hain, jisme murtiyon, diyon, pooja ke saamaan aur ghanti ke liye sahi jagah ho. Lakdi, marble ya Corian, aapki pasand ka material istemaal hota hai. Vastu ka bhi dhyaan rakha jaata hai.' },
+      'Kids Room': { slug: 'kids-room', count: 10, desc: 'Bachchon ka kamra mazedaar bhi ho aur surakshit bhi. Hum padhai ki table, khelne ki jagah, khilaunon ka storage aur bistar ka aisa design banate hain jisme nukile kone na hon aur bachcha aaram se bada ho sake. Rang aur theme bachche ki pasand se chuni jaati hai.' },
+      'Flooring': { slug: 'flooring', count: 10, extra: ['tiles', 'marble-work'], desc: 'Farsh ka kaam ghar ki shaan badhata hai. Hum tile, marble aur patthar, teeno ki flooring saaf aur barabar finishing ke saath karte hain. Naap, level aur jodon ka poora dhyaan rakha jaata hai, taaki farsh saalon tak tikaau rahe. Marble ki chhantai, bichhai, ghisai aur polish ka kaam bhi hota hai. Seedhiyon, farsh, deewar aur counter, har jagah safai se kaam hota hai.' },      'Epoxy Flooring': { slug: 'epoxy-flooring', count: 10, desc: 'Epoxy flooring bina jod wali, chamakdaar aur bahut mazboot farsh hai. Yeh ghar, dukaan, showroom, office aur garage, har jagah kaam aati hai. Saaf karna aasaan hai, daag nahi pakadti aur saalon chalti hai. Rang aur finish aapki pasand se chune jaate hain.' },
+      'Wall Paneling': { slug: 'wall-paneling', count: 10, extra: ['painting'], desc: 'Wall paneling se saadi deewar mein gehraai aur khoobsurti aa jaati hai. Hum lakdi, PVC, fluted aur louvered jaise alag-alag tarah ke panel lagate hain, jo living room, bedroom, TV unit ki deewar aur entrance, har jagah achhe lagte hain. Panel ke saath light ka plan bhi banta hai, taaki deewar raat mein bhi nikhar kar dikhe. Naap ke hisaab se kaam hota hai aur finishing saaf rehti hai.' },
+      'Lighting': { slug: 'lighting', count: 10, desc: 'Sahi roshni kamre ka mood tay karti hai aur bijli bhi bachati hai. Hum har kamre ke hisaab se light ka plan banate hain, jisme main light, cove light, spot aur sajaavti lights shamil hoti hain. LED ka istemaal hota hai, taaki bill kam aaye.' },
+      'Furniture': { slug: 'furniture', count: 10, desc: 'Aapki jagah aur pasand ke hisaab se bana custom furniture. Bed, sofa, dining table, study table aur storage, sab naap ke anusaar banta hai, isliye jagah zaaya nahi hoti. Mazboot lakdi, achha hardware aur saaf finish ka dhyaan rakha jaata hai.' },
+      'Office Interiors': { slug: 'office-interior', count: 10, desc: 'Aapki team ke liye kaam ki, achhi dikhne wali jagah. Hum workstation, cabin, meeting room, reception aur storage ka aisa layout banate hain jisme kaam aasaani se chale. Roshni, hawa aur baithne ka aaraam, teeno ka dhyaan rehta hai. Kaam samay par aur budget mein poora hota hai.' },
+      'Home Automation': { slug: 'home-automation', count: 10, desc: 'Smart home control se light, pankhe, parde aur bahut kuch phone ya awaaz se chalaiye. Hum switch, sensor aur app ka aisa setup lagate hain jo aapke ghar ke hisaab se kaam kare. Bijli ki bachat hoti hai aur ghar zyaada aaramdaayak banta hai.' },
+      'Home Construction': { slug: 'home-construction', count: 10, desc: 'Hum ghar ki neev se lekar finishing tak poora construction karte hain. Naksha, structure, deewar, chhat, plastering aur flooring, sab ek hi team ke zariye hota hai, isliye aapko alag-alag logon ke peeche nahi bhaagna padta. Achha material, mazboot kaam aur samay par handover hamara vaada hai. Chaahein to interior ka kaam bhi saath hi ho jaata hai.' }
     });
 
     (function () {
@@ -380,24 +380,24 @@
         descEl.textContent = s.desc;
         photos = [];
         idx = 0;
-        var pending = s.count + 1;
-        var t0 = new Image();
-        t0.onload = function () { photos[0] = s.slug + '.jpg'; done(); };
-        t0.onerror = function () { done(); };
-        t0.src = s.slug + '.jpg';
-        for (var i = 1; i <= s.count; i++) {
-          (function (n) {
-            var t = new Image();
-            var url = s.slug + '-' + n + '.jpg';
-            t.onload = function () { photos[n] = url; done(); };
-            t.onerror = function () { done(); };
-            t.src = url;
-          })(i);
-        }
+        var slugs = [s.slug].concat(s.extra || []);
+        var urls = [];
+        slugs.forEach(function (sl) {
+          urls.push(sl + '.jpg');
+          for (var i = 1; i <= s.count; i++) { urls.push(sl + '-' + i + '.jpg'); }
+        });
+        var found = new Array(urls.length);
+        var pending = urls.length;
+        urls.forEach(function (url, n) {
+          var t = new Image();
+          t.onload = function () { found[n] = url; done(); };
+          t.onerror = function () { done(); };
+          t.src = url;
+        });
         function done() {
           pending--;
           if (pending === 0) {
-            photos = photos.filter(Boolean);
+            photos = found.filter(Boolean);
             if (!photos.length) { photos = [s.slug + '.jpg']; }
             show();
             document.querySelector('#svc-prev').style.display = photos.length > 1 ? 'block' : 'none';
