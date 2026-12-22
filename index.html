@@ -114,6 +114,12 @@
       .hero h2 { font-size: 2rem; }
       #hero-quote { width: 100%; max-width: 420px; margin: 0 auto; }
     }
+    #consult-box { max-width: 520px; margin: 40px auto 0; background: #fff8e6; border: 2px solid #E0B365; border-radius: 12px; padding: 24px; text-align: left; }
+#consult-box h3 { text-align: center; margin-top: 0; }
+#consult-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1200; overflow-y: auto; padding: 20px; }
+#consult-pop { position: relative; max-width: 520px; margin: 40px auto; background: #fff; border-radius: 12px; padding: 24px; text-align: left; }
+#consult-pop h3 { text-align: center; margin-top: 0; }
+#consult-close { position: absolute; top: 8px; right: 14px; font-size: 28px; cursor: pointer; }
   </style>
   <script async src="//www.instagram.com/embed.js"></script>
 </head>
@@ -142,7 +148,7 @@
     <div class="hero-text">
       <h2>Spaces designed around the way you live and work</h2>
       <p>Interior and exterior design for homes and offices.</p>
-      <a class="btn" href="#hero-quote">Get Free Quotation</a>
+      <a class="btn" href="#" onclick="openConsult();return false;">Get Free Consultation</a>
     </div>
 
     <form id="hero-quote" action="https://formspree.io/f/xnpvbkkz" method="POST">
@@ -296,49 +302,7 @@
     <p>Phone: 7004763857</p>
     <p>Email: myexpertinterior@gmail.com</p>
 
-    <form class="enquiry" action="https://formspree.io/f/xnpvbkkz" method="POST">
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="name" required>
-
-      <label for="phone">Phone number</label>
-      <input type="tel" id="phone" name="phone" required>
-
-      <label for="email">Email (optional)</label>
-      <input type="email" id="email" name="email">
-
-      <label for="work">What work do you need?</label>
-      <select id="work" name="work">
-        <option>Home interior</option>
-        <option>Turnkey project</option>
-        <option>Modular kitchen</option>
-        <option>Wardrobe</option>
-        <option>Living room</option>
-        <option>Bedroom</option>
-        <option>False ceiling</option>
-        <option>TV unit</option>
-        <option>Pooja room</option>
-        <option>Kids room</option>
-        <option>Bathroom</option>
-        <option>Furniture</option>
-        <option>Lighting</option>
-        <option>Flooring</option>
-        <option>Epoxy flooring</option>
-        <option>Wall paneling</option>
-        <option>Office interior</option>
-        <option>Exterior design</option>
-        <option>Home automation</option>
-        <option>Home construction</option>
-        <option>Something else</option>
-      </select>
-
-      <label for="budget">Your budget</label>
-      <input type="text" id="budget" name="budget" placeholder="For example, 5 lakh">
-
-      <label for="details">Anything else we should know?</label>
-      <textarea id="details" name="details" rows="3"></textarea>
-
-      <button type="submit">Send enquiry</button>
-    </form>
+   
 
     <div class="find-us">
       <h3 style="margin-top:40px;">Find us online</h3>
@@ -354,7 +318,9 @@
         </a>
       </div>
     </div>
+    <div id="consult-box"><h3>Get Free Consultation</h3><form class="enquiry" action="https://formspree.io/f/xnpvbkkz" method="POST"><label for="name-box">Your name</label><input type="text" id="name-box" name="name" required><label for="phone-box">Phone number</label><input type="tel" id="phone-box" name="phone" required><label for="email-box">Email (optional)</label><input type="email" id="email-box" name="email"><label for="work-box">What work do you need?</label><select id="work-box" name="work"><option>Home interior</option><option>Turnkey project</option><option>Modular kitchen</option><option>Wardrobe</option><option>Living room</option><option>Bedroom</option><option>False ceiling</option><option>TV unit</option><option>Pooja room</option><option>Kids room</option><option>Bathroom</option><option>Furniture</option><option>Lighting</option><option>Flooring</option><option>Epoxy flooring</option><option>Wall paneling</option><option>Office interior</option><option>Exterior design</option><option>Home automation</option><option>Home construction</option><option>Something else</option></select><label for="budget-box">Your budget</label><input type="text" id="budget-box" name="budget" placeholder="For example, 5 lakh"><label for="details-box">Anything else we should know?</label><textarea id="details-box" name="details" rows="3"></textarea><button type="submit">Get Free Consultation</button></form></div>
   </section>
+  <div id="consult-modal" onclick="if(event.target===this)closeConsult()"><div id="consult-pop"><span id="consult-close" onclick="closeConsult()">&times;</span><h3>Get Free Consultation</h3><form class="enquiry" action="https://formspree.io/f/xnpvbkkz" method="POST"><label for="name-pop">Your name</label><input type="text" id="name-pop" name="name" required><label for="phone-pop">Phone number</label><input type="tel" id="phone-pop" name="phone" required><label for="email-pop">Email (optional)</label><input type="email" id="email-pop" name="email"><label for="work-pop">What work do you need?</label><select id="work-pop" name="work"><option>Home interior</option><option>Turnkey project</option><option>Modular kitchen</option><option>Wardrobe</option><option>Living room</option><option>Bedroom</option><option>False ceiling</option><option>TV unit</option><option>Pooja room</option><option>Kids room</option><option>Bathroom</option><option>Furniture</option><option>Lighting</option><option>Flooring</option><option>Epoxy flooring</option><option>Wall paneling</option><option>Office interior</option><option>Exterior design</option><option>Home automation</option><option>Home construction</option><option>Something else</option></select><label for="budget-pop">Your budget</label><input type="text" id="budget-pop" name="budget" placeholder="For example, 5 lakh"><label for="details-pop">Anything else we should know?</label><textarea id="details-pop" name="details" rows="3"></textarea><button type="submit">Get Free Consultation</button></form></div></div>
 
   <footer>&copy; 2026 Expert Interior. All rights reserved.</footer>
 
@@ -558,6 +524,10 @@
       });
     })();
   </script>
-
+<script>
+function openConsult(){document.getElementById('consult-modal').style.display='block';}
+function closeConsult(){document.getElementById('consult-modal').style.display='none';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeConsult();});
+</script>
 </body>
 </html>
