@@ -540,6 +540,15 @@
       });
     })();
   </script>
+  <script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    document.querySelectorAll('iframe.instagram-media').forEach(function (f, i) {
+      f.setAttribute('title', 'Expert Interior project video ' + (i + 1));
+    });
+  }, 2000);
+}, false);
+</script>
 <script>
 function openConsult(){document.getElementById('consult-modal').style.display='block';}
 function closeConsult(){document.getElementById('consult-modal').style.display='none';}
