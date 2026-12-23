@@ -131,6 +131,63 @@
   background: #f4efe6;
   border-top: 1px solid #e3dccd;
 }
+
+    /* ===== FREE ESTIMATE CALCULATOR ===== */
+    #estimate { background: #2d2824; max-width: none; padding: 60px 20px; }
+    #estimate .est-wrap { max-width: 1000px; margin: 0 auto; }
+    #estimate h3 { font-family: Georgia, 'Times New Roman', serif; color: #fff; font-size: 2rem; text-align: left; margin-bottom: 8px; font-weight: 400; }
+    #estimate .est-sub { color: #d4c9bb; margin-bottom: 28px; }
+    .est-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .est-card { background: #fff; border-radius: 4px; padding: 30px; display: flex; gap: 22px; align-items: flex-start; }
+    .est-icon { flex: 0 0 70px; height: 70px; background: #f3ece4; display: flex; align-items: center; justify-content: center; border-radius: 4px; margin-top: 4px; }
+    .est-icon svg { width: 30px; height: 30px; stroke: #c98a5e; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .est-card h4 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.9rem; font-weight: 400; color: #2b2622; margin-bottom: 10px; }
+    .est-card p { color: #7a6a58; margin-bottom: 18px; }
+    .est-btn { background: #2b2622; color: #fff; border: none; padding: 13px 22px; font-size: 0.8rem; font-weight: bold; letter-spacing: 1px; cursor: pointer; border-radius: 3px; }
+    .est-btn:hover { background: #7A5600; }
+    .g-badge { display: flex; align-items: center; justify-content: center; gap: 14px; background: #f7f4ed; padding: 18px 20px; }
+    .g-badge .g-score { font-size: 2rem; font-weight: bold; color: #111; font-family: Arial, sans-serif; }
+    .g-stars { position: relative; display: inline-block; font-size: 1.9rem; line-height: 1; color: #ddd; letter-spacing: 2px; }
+    .g-stars .g-fill { position: absolute; top: 0; left: 0; overflow: hidden; white-space: nowrap; color: #fbbc04; }
+    .g-badge a { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    #est-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1300; overflow-y: auto; padding: 16px; }
+    #est-box { position: relative; max-width: 640px; margin: 20px auto; background: #fff; border-radius: 12px; padding: 26px 24px 24px; color: #1f2a33; }
+    #est-close { position: absolute; top: 8px; right: 14px; font-size: 30px; cursor: pointer; line-height: 1; }
+    #est-box h3 { font-family: Georgia, serif; text-align: center; font-size: 1.5rem; margin-bottom: 4px; color: #1f2a33; }
+    .est-step-label { text-align: center; font-size: 0.85rem; color: #7a6a58; margin-bottom: 14px; }
+    .est-bar { height: 6px; background: #eee; border-radius: 4px; overflow: hidden; margin-bottom: 18px; }
+    .est-bar div { height: 100%; width: 0; background: #E0B365; transition: width .3s; }
+    .est-step { display: none; }
+    .est-step.on { display: block; }
+    .est-q { font-weight: bold; margin-bottom: 12px; font-size: 1.05rem; }
+    .est-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+    .est-opt { border: 2px solid #e3dccd; border-radius: 8px; padding: 14px 8px; text-align: center; cursor: pointer; background: #faf8f3; font-weight: bold; user-select: none; }
+    .est-opt:hover { border-color: #E0B365; }
+    .est-opt.sel { border-color: #7A5600; background: #fff3d6; }
+    .est-room { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .est-room .nm { font-weight: bold; }
+    .est-qty { display: flex; align-items: center; gap: 8px; }
+    .est-qty button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #bbb; background: #fff; font-size: 1.1rem; cursor: pointer; }
+    .est-qty span { min-width: 22px; text-align: center; font-weight: bold; }
+    .est-room input.dim { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem; }
+    .est-hint { font-size: 0.8rem; color: #7a6a58; margin: 8px 0 0; }
+    .est-field { width: 100%; padding: 11px 12px; margin-top: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+    .est-nav { display: flex; gap: 10px; margin-top: 20px; }
+    .est-nav button { flex: 1; padding: 13px; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    .est-back { background: #eee; color: #1f2a33; }
+    .est-next { background: #1f2a33; color: #fff; }
+    .est-next:hover { background: #7A5600; }
+    .est-err { color: #b00020; font-size: 0.85rem; margin-top: 8px; min-height: 1em; }
+    .est-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 10px; }
+    .est-tier { border: 2px solid #e3dccd; border-radius: 10px; padding: 18px 12px; text-align: center; background: #faf8f3; }
+    .est-tier.premium { border-color: #E0B365; background: #fff3d6; transform: scale(1.03); }
+    .est-tier.luxury { border-color: #7A5600; background: #f5ead2; }
+    .est-tier h5 { font-size: 1.1rem; margin-bottom: 6px; }
+    .est-tier .price { font-size: 1.25rem; font-weight: bold; color: #7A5600; }
+    .est-tier .per { font-size: 0.75rem; color: #7a6a58; margin-top: 6px; }
+    .est-note { font-size: 0.8rem; text-align: center; color: #6b5c48; margin-top: 14px; }
+    .est-summary { background: #f5f3ef; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 10px; }
+    @media (max-width: 520px) { .est-room { grid-template-columns: 1fr auto; } .est-room input.dim { grid-column: 1 / -1; } .est-card { padding: 20px; } .est-card h4 { font-size: 1.5rem; } }
   </style>
   <script async src="//www.instagram.com/embed.js"></script>
 </head>
@@ -246,6 +303,101 @@
     </div>
     </div>
   </section>
+
+
+  <!-- ===== FREE ESTIMATE CALCULATOR SECTION ===== -->
+  <section id="estimate">
+    <div class="est-wrap">
+      <h3>Get a Free Estimate from Interior Designers in Kolkata</h3>
+      <p class="est-sub">Calculate the approximate cost of doing up your interiors</p>
+      <div class="est-cards">
+        <div class="est-card">
+          <div class="est-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+          <div>
+            <h4>Full Home</h4>
+            <p>Get an approximate costing for your full home interiors.</p>
+            <button type="button" class="est-btn" onclick="openEst('home')">CALCULATE</button>
+          </div>
+        </div>
+        <div class="est-card">
+          <div class="est-icon"><svg viewBox="0 0 24 24"><path d="M5 11h14v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M3 11h18"/><path d="M9 8c0-1 1-1 1-2M13 8c0-1 1-1 1-2"/></svg></div>
+          <div>
+            <h4>Kitchen</h4>
+            <p>Get an approximate costing for your kitchen interior.</p>
+            <button type="button" class="est-btn" onclick="openEst('kitchen')">CALCULATE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="g-badge">
+    <a href="https://share.google/hyIqo30985pKQeXSq" target="_blank" rel="noopener" aria-label="Google rating">
+      <svg width="46" height="46" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      <span class="g-score" id="g-score">5.0</span>
+      <span class="g-stars" id="g-stars">&#9733;&#9733;&#9733;&#9733;&#9733;<span class="g-fill" id="g-fill">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
+    </a>
+  </div>
+
+  <div id="est-modal" onclick="if(event.target===this)closeEst()">
+    <div id="est-box">
+      <span id="est-close" onclick="closeEst()">&times;</span>
+      <h3 id="est-title">Free Estimate Calculator</h3>
+      <div class="est-step-label" id="est-step-label"></div>
+      <div class="est-bar"><div id="est-bar-fill"></div></div>
+      <form id="est-form" action="https://formspree.io/f/xnpvbkkz" method="POST" onsubmit="return false;">
+
+        <!-- Step 1: BHK -->
+        <div class="est-step" data-step="bhk">
+          <div class="est-q">Select your home type</div>
+          <div class="est-opts" id="opt-bhk">
+            <div class="est-opt" data-v="1 BHK">1 BHK</div>
+            <div class="est-opt" data-v="2 BHK">2 BHK</div>
+            <div class="est-opt" data-v="3 BHK">3 BHK</div>
+            <div class="est-opt" data-v="4 BHK">4 BHK</div>
+            <div class="est-opt" data-v="5 BHK">5 BHK</div>
+          </div>
+        </div>
+
+        <!-- Step 2: Rooms + optional dimensions -->
+        <div class="est-step" data-step="rooms">
+          <div class="est-q">Select rooms (size is optional)</div>
+          <div id="est-rooms"></div>
+          <p class="est-hint">Dimensions optional hain. Likhna ho to jaise 12x14 ft likhiye, nahi to chhod dijiye.</p>
+        </div>
+
+        <!-- Step 3: Work -->
+        <div class="est-step" data-step="work">
+          <div class="est-q">What work do you need? (select all that apply)</div>
+          <div class="est-opts" id="opt-work"></div>
+        </div>
+
+        <!-- Step 4: Contact -->
+        <div class="est-step" data-step="contact">
+          <div class="est-q">Your details</div>
+          <input class="est-field" type="text" id="est-name" placeholder="Your name">
+          <input class="est-field" type="tel" id="est-phone" placeholder="Phone number" inputmode="numeric">
+          <input class="est-field" type="text" id="est-city" placeholder="Your city">
+          <textarea class="est-field" id="est-details" rows="3" placeholder="Anything else you want to tell us? (optional)"></textarea>
+        </div>
+
+        <!-- Step 5: Result -->
+        <div class="est-step" data-step="result">
+          <div class="est-q">Your approximate estimate</div>
+          <div class="est-summary" id="est-summary"></div>
+          <div class="est-tiers" id="est-tiers"></div>
+          <p class="est-note">Yeh approximate estimate hai. Final quotation site visit aur design ke baad milega. Hamari team aapko jald call karegi.</p>
+        </div>
+
+        <div class="est-err" id="est-err"></div>
+        <div class="est-nav" id="est-nav">
+          <button type="button" class="est-back" id="est-back">Back</button>
+          <button type="button" class="est-next" id="est-next">Next</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- ===== END FREE ESTIMATE CALCULATOR SECTION ===== -->
 
   <div class="alt" id="about">
     <section class="inner">
@@ -553,6 +705,263 @@ window.addEventListener('load', function () {
 function openConsult(){document.getElementById('consult-modal').style.display='block';}
 function closeConsult(){document.getElementById('consult-modal').style.display='none';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeConsult();});
+</script>
+
+<script>
+/* ===== FREE ESTIMATE CALCULATOR ===== */
+/* Yahan se rate (Rs per sq ft) aur Google rating badal sakte hain */
+var GOOGLE_RATING = 5.0;   // apni Google rating yahan likhiye, jaise 4.7 ya 5.0
+var EST_TIERS = [
+  { key: 'normal',  name: 'Normal',  rate: 1100 },
+  { key: 'premium', name: 'Premium', rate: 1600 },
+  { key: 'luxury',  name: 'Luxury',  rate: 2300 }
+];
+var BHK_AREA = { '1 BHK': 550, '2 BHK': 850, '3 BHK': 1200, '4 BHK': 1600, '5 BHK': 2100 };
+var WORK_LIST = [
+  { n: 'Modular Kitchen', k: 180000 }, { n: 'Wardrobe', k: 60000 }, { n: 'False Ceiling', k: 45000 },
+  { n: 'TV Unit', k: 30000 }, { n: 'Pooja Room', k: 35000 }, { n: 'Flooring', k: 70000 },
+  { n: 'Epoxy Flooring', k: 60000 }, { n: 'Wall Paneling', k: 50000 }, { n: 'Lighting', k: 30000 },
+  { n: 'Furniture', k: 90000 }, { n: 'Bathroom', k: 70000 }, { n: 'Painting', k: 40000 },
+  { n: 'Home Automation', k: 60000 }, { n: 'Exterior Design', k: 80000 }
+];
+/* Kitchen ke liye: Rs per sq ft ka rate nahi, alag fixed rate (Rs per running ft) */
+var KITCHEN_RATE = { normal: 1400, premium: 2200, luxury: 3200 };
+var KITCHEN_LAYOUT = { 'Straight': 10, 'L Shape': 14, 'U Shape': 18, 'Parallel': 16, 'Island': 22 };
+
+(function () {
+  var modal = document.getElementById('est-modal');
+  var steps = [];
+  var cur = 0;
+  var mode = 'home';
+  var data = { bhk: '', rooms: {}, dims: {}, work: [], layout: '' };
+  var ROOMS_HOME = ['Bedroom', 'Living Room', 'Kitchen', 'Bathroom', 'Dining', 'Balcony', 'Pooja Room', 'Kids Room'];
+  var SKIP_NAMES = ['bhk', 'rooms', 'work', 'contact', 'result'];
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) {
+    n = Math.round(n / 1000) * 1000;
+    if (n >= 10000000) { return '\u20B9' + (n / 10000000).toFixed(2) + ' Cr'; }
+    if (n >= 100000) { return '\u20B9' + (n / 100000).toFixed(2).replace(/\.?0+$/, '') + ' Lakh'; }
+    return '\u20B9' + n.toLocaleString('en-IN');
+  }
+
+  function buildRooms() {
+    var box = $('est-rooms');
+    box.innerHTML = '';
+    var n = parseInt(data.bhk, 10) || 2;
+    var defaults = { 'Bedroom': n, 'Living Room': 1, 'Kitchen': 1, 'Bathroom': Math.max(1, Math.min(n, 4)), 'Dining': 0, 'Balcony': 1, 'Pooja Room': 0, 'Kids Room': 0 };
+    ROOMS_HOME.forEach(function (r) {
+      data.rooms[r] = defaults[r];
+      var row = document.createElement('div');
+      row.className = 'est-room';
+      row.innerHTML = '<div class="nm">' + r + '</div>' +
+        '<div class="est-qty"><button type="button" data-d="-1">&minus;</button><span>' + defaults[r] + '</span><button type="button" data-d="1">+</button></div>' +
+        '<input class="dim" type="text" placeholder="Size (optional) e.g. 12x14 ft">';
+      var span = row.querySelector('span');
+      row.querySelectorAll('button').forEach(function (b) {
+        b.onclick = function () {
+          var v = data.rooms[r] + parseInt(b.getAttribute('data-d'), 10);
+          if (v < 0) { v = 0; }
+          if (v > 10) { v = 10; }
+          data.rooms[r] = v; span.textContent = v;
+        };
+      });
+      row.querySelector('input').oninput = function (e) { data.dims[r] = e.target.value; };
+      box.appendChild(row);
+    });
+  }
+
+  function buildWork() {
+    var box = $('opt-work');
+    box.innerHTML = '';
+    data.work = [];
+    WORK_LIST.forEach(function (w) {
+      var d = document.createElement('div');
+      d.className = 'est-opt';
+      d.textContent = w.n;
+      d.onclick = function () {
+        var i = data.work.indexOf(w.n);
+        if (i > -1) { data.work.splice(i, 1); d.classList.remove('sel'); }
+        else { data.work.push(w.n); d.classList.add('sel'); }
+      };
+      box.appendChild(d);
+    });
+  }
+
+  function buildKitchenSteps() {
+    var lay = $('opt-bhk');
+    lay.innerHTML = '';
+    Object.keys(KITCHEN_LAYOUT).forEach(function (k) {
+      var d = document.createElement('div');
+      d.className = 'est-opt'; d.setAttribute('data-v', k); d.textContent = k;
+      lay.appendChild(d);
+    });
+  }
+  function buildHomeSteps() {
+    var lay = $('opt-bhk');
+    lay.innerHTML = '';
+    Object.keys(BHK_AREA).forEach(function (k) {
+      var d = document.createElement('div');
+      d.className = 'est-opt'; d.setAttribute('data-v', k); d.textContent = k;
+      lay.appendChild(d);
+    });
+  }
+
+  function stepsFor(m) {
+    return m === 'home' ? ['bhk', 'rooms', 'work', 'contact', 'result'] : ['bhk', 'rooms', 'contact', 'result'];
+  }
+
+  window.openEst = function (m) {
+    mode = m;
+    data = { bhk: '', rooms: {}, dims: {}, work: [], layout: '' };
+    $('est-title').textContent = m === 'home' ? 'Full Home Estimate' : 'Kitchen Estimate';
+    if (m === 'home') { buildHomeSteps(); } else { buildKitchenSteps(); }
+    document.querySelector('[data-step="bhk"] .est-q').textContent = m === 'home' ? 'Select your home type' : 'Select your kitchen layout';
+    document.querySelector('[data-step="rooms"] .est-q').textContent = m === 'home' ? 'Select rooms (size is optional)' : 'Kitchen size (optional)';
+    if (m === 'home') { buildRooms(); buildWork(); }
+    else {
+      $('est-rooms').innerHTML = '<div class="est-room" style="grid-template-columns:1fr"><input class="dim" id="k-dim" type="text" placeholder="Kitchen size (optional) e.g. 10x8 ft" oninput="window._kdim=this.value"></div><div class="est-room" style="grid-template-columns:1fr"><div class="nm">Select everything you need</div></div>';
+      var kopts = ['Modular cabinets', 'Chimney', 'Hob', 'Granite/Quartz counter', 'Backsplash tiles', 'Loft storage', 'Tall unit', 'Appliance housing'];
+      var wrap = document.createElement('div');
+      wrap.className = 'est-opts';
+      kopts.forEach(function (o) {
+        var d = document.createElement('div');
+        d.className = 'est-opt'; d.textContent = o;
+        d.onclick = function () {
+          var i = data.work.indexOf(o);
+          if (i > -1) { data.work.splice(i, 1); d.classList.remove('sel'); } else { data.work.push(o); d.classList.add('sel'); }
+        };
+        wrap.appendChild(d);
+      });
+      $('est-rooms').appendChild(wrap);
+    }
+    steps = stepsFor(m);
+    cur = 0;
+    bindOpts();
+    render();
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeEst = function () {
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  function bindOpts() {
+    document.querySelectorAll('#opt-bhk .est-opt').forEach(function (o) {
+      o.onclick = function () {
+        document.querySelectorAll('#opt-bhk .est-opt').forEach(function (x) { x.classList.remove('sel'); });
+        o.classList.add('sel');
+        data.bhk = o.getAttribute('data-v');
+        if (mode === 'home') { buildRooms(); }
+      };
+    });
+  }
+
+  function render() {
+    document.querySelectorAll('.est-step').forEach(function (s) { s.classList.remove('on'); });
+    var name = steps[cur];
+    document.querySelector('[data-step="' + name + '"]').classList.add('on');
+    $('est-step-label').textContent = 'Step ' + (cur + 1) + ' of ' + steps.length;
+    $('est-bar-fill').style.width = ((cur + 1) / steps.length * 100) + '%';
+    $('est-err').textContent = '';
+    $('est-back').style.visibility = cur === 0 ? 'hidden' : 'visible';
+    var nx = $('est-next');
+    if (name === 'contact') { nx.textContent = 'Get Inquiry'; }
+    else if (name === 'result') { $('est-nav').style.display = 'none'; }
+    else { nx.textContent = 'Next'; }
+    if (name !== 'result') { $('est-nav').style.display = 'flex'; }
+    $('est-modal').scrollTop = 0;
+  }
+
+  function calc() {
+    var out = {};
+    if (mode === 'home') {
+      var base = BHK_AREA[data.bhk] || 850;
+      var extra = 0;
+      WORK_LIST.forEach(function (w) { if (data.work.indexOf(w.n) > -1) { extra += w.k; } });
+      EST_TIERS.forEach(function (t) {
+        var core = base * t.rate;
+        var mult = t.key === 'normal' ? 1 : (t.key === 'premium' ? 1.35 : 1.8);
+        out[t.key] = core + extra * mult;
+      });
+    } else {
+      var ft = KITCHEN_LAYOUT[data.bhk] || 14;
+      var d = (window._kdim || '').match(/(\d+(?:\.\d+)?)\s*[x\u00D7*]\s*(\d+(?:\.\d+)?)/i);
+      if (d) { ft = Math.max(8, (parseFloat(d[1]) + parseFloat(d[2]))); }
+      var add = data.work.length * 8000;
+      ['normal', 'premium', 'luxury'].forEach(function (k) {
+        out[k] = ft * KITCHEN_RATE[k] + add * (k === 'normal' ? 1 : (k === 'premium' ? 1.4 : 2));
+      });
+    }
+    return out;
+  }
+
+  function validate(name) {
+    var err = $('est-err');
+    if (name === 'bhk' && !data.bhk) { err.textContent = mode === 'home' ? 'Please select your home type.' : 'Please select a layout.'; return false; }
+    if (name === 'contact') {
+      var ph = $('est-phone').value.replace(/\D/g, '');
+      if (!$('est-name').value.trim()) { err.textContent = 'Please enter your name.'; return false; }
+      if (ph.length < 10) { err.textContent = 'Please enter a valid 10 digit phone number.'; return false; }
+      if (!$('est-city').value.trim()) { err.textContent = 'Please enter your city.'; return false; }
+    }
+    return true;
+  }
+
+  function submitForm(est) {
+    var roomsTxt = Object.keys(data.rooms).filter(function (r) { return data.rooms[r] > 0; }).map(function (r) {
+      return r + ': ' + data.rooms[r] + (data.dims[r] ? ' (' + data.dims[r] + ')' : '');
+    }).join(', ');
+    var fd = new FormData();
+    fd.append('name', $('est-name').value.trim());
+    fd.append('phone', $('est-phone').value.trim());
+    fd.append('city', $('est-city').value.trim());
+    fd.append('work', 'ESTIMATE CALCULATOR - ' + (mode === 'home' ? 'Full Home' : 'Kitchen'));
+    fd.append(mode === 'home' ? 'home_type' : 'kitchen_layout', data.bhk);
+    if (mode === 'home') { fd.append('rooms', roomsTxt); }
+    else if (window._kdim) { fd.append('kitchen_size', window._kdim); }
+    fd.append('selected_work', data.work.join(', '));
+    fd.append('details', $('est-details').value.trim());
+    fd.append('estimate_normal', fmt(est.normal));
+    fd.append('estimate_premium', fmt(est.premium));
+    fd.append('estimate_luxury', fmt(est.luxury));
+    fetch('https://formspree.io/f/xnpvbkkz', { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).catch(function () {});
+  }
+
+  function showResult(est) {
+    $('est-summary').textContent = (mode === 'home' ? 'Full Home, ' : 'Kitchen, ') + data.bhk + (data.work.length ? ' | ' + data.work.join(', ') : '');
+    var box = $('est-tiers');
+    box.innerHTML = '';
+    EST_TIERS.forEach(function (t) {
+      var d = document.createElement('div');
+      d.className = 'est-tier ' + t.key;
+      d.innerHTML = '<h5>' + t.name + '</h5><div class="price">' + fmt(est[t.key]) + '</div><div class="per">approx. total</div>';
+      box.appendChild(d);
+    });
+  }
+
+  $('est-back').onclick = function () { if (cur > 0) { cur--; render(); } };
+  $('est-next').onclick = function () {
+    var name = steps[cur];
+    if (!validate(name)) { return; }
+    if (name === 'contact') {
+      var est = calc();
+      submitForm(est);
+      showResult(est);
+    }
+    if (cur < steps.length - 1) { cur++; render(); }
+  };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { window.closeEst(); } });
+
+  /* Google rating: score aur stars */
+  (function () {
+    var r = Math.max(0, Math.min(5, GOOGLE_RATING));
+    $('g-score').textContent = r.toFixed(1);
+    $('g-fill').style.width = (r / 5 * 100) + '%';
+  })();
+})();
 </script>
 </body>
 </html>
