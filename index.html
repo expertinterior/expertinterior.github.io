@@ -1115,6 +1115,43 @@ var KITCHEN_LAYOUT = { 'Straight': 10, 'L Shape': 14, 'U Shape': 18, 'Parallel':
     });
   });
 </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.getElementById("est-next");
+    var phoneBox = document.getElementById("est-phone");
+    var form = document.getElementById("est-form");
 
+    if (!btn || !phoneBox || !form) return;
+
+    var verified = false;
+
+    // capture mode: ये आपके पुराने कोड से पहले चलेगा
+    btn.addEventListener("click", function (e) {
+      // सिर्फ़ आख़िरी स्टेप पर, जहाँ बटन पर Get Inquiry लिखा है
+      var isLastStep = btn.textContent.trim().toLowerCase().indexOf("inquiry") !== -1;
+      if (!isLastStep || verified) return;
+
+      e.stopImmediatePropagation();
+      e.preventDefault();
+
+      var phone = phoneBox.value.trim();
+      if (!phone) {
+        alert("Please enter your phone number.");
+        return;
+      }
+      if (!window.startPhoneVerification) {
+        alert("Verification is still loading. Try again.");
+        return;
+      }
+
+      btn.disabled = true;
+      window.startPhoneVerification(phone, function () {
+        verified = true;
+        btn.disabled = false;
+        btn.click(); // अब आपका असली सबमिट चलेगा
+      });
+    }, true);
+  });
+</script>
 </body>
 </html>
