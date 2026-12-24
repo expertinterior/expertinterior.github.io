@@ -1107,5 +1107,14 @@ var KITCHEN_LAYOUT = { 'Straight': 10, 'L Shape': 14, 'U Shape': 18, 'Parallel':
     });
   });
 </script>
+  <script>
+  document.getElementById("calc-submit").addEventListener("click", function () {
+    const phone = document.getElementById("calc-phone").value;
+    window.startPhoneVerification(phone, function () {
+      showCalculatorResult(); // your existing function
+    });
+  });
+</script>
+
 </body>
 </html>
