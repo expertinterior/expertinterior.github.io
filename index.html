@@ -1014,15 +1014,22 @@ var KITCHEN_LAYOUT = { 'Straight': 10, 'L Shape': 14, 'U Shape': 18, 'Parallel':
 
   $('est-back').onclick = function () { if (cur > 0) { cur--; render(); } };
   $('est-next').onclick = function () {
-    var name = steps[cur];
-    if (!validate(name)) { return; }
-    if (name === 'contact') {
+  var name = steps[cur];
+  if (!validate(name)) { return; }
+  if (name === 'contact') {
+    var phoneVal = $('est-phone').value.trim();
+    window.startPhoneVerification(phoneVal, function () {
       var est = calc();
       submitForm(est);
       showResult(est);
-    }
-    if (cur < steps.length - 1) { cur++; render(); }
-  };
+    });
+    return;
+  }
+  if (cur < steps.length - 1) {
+    cur++;
+    render();
+  }
+};
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { window.closeEst(); } });
 
   /* Google rating: score aur stars */
