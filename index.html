@@ -308,7 +308,7 @@
   <!-- ===== FREE ESTIMATE CALCULATOR SECTION ===== -->
   <section id="estimate">
     <div class="est-wrap">
-      <h3>Get a Free Estimate from Interior Designers in Kolkata</h3>
+      <h3>Get a Free Estimate from Interior Designers </h3>
       <p class="est-sub">Calculate the approximate cost of doing up your interiors</p>
       <div class="est-cards">
         <div class="est-card">
@@ -378,7 +378,7 @@
           <div class="est-q">Your approximate estimate</div>
           <div class="est-summary" id="est-summary"></div>
           <div class="est-tiers" id="est-tiers"></div>
-          <p class="est-note">Yeh approximate estimate hai. Final quotation site visit aur design ke baad milega. Hamari team aapko jald call karegi.</p>
+          <p class="est-note">This is an approximate estimate. The final quotation will be provided after a site visit and design. Our team will call you shortly.</p>
         </div>
 
         <div class="est-err" id="est-err"></div>
@@ -460,7 +460,75 @@
       </div>
     </div>
   </section>
+<style>
+#faq { padding: 60px 20px; background: #f7f5f2; }
+#faq .faq-wrap { max-width: 1100px; margin: 0 auto; display: flex; gap: 50px; flex-wrap: wrap; }
+#faq .faq-left { flex: 1 1 280px; }
+#faq .faq-left h2 { font-size: 34px; line-height: 1.3; color: #333; margin: 0; }
+#faq .faq-left h2 span { font-style: italic; color: #9a8466; }
+#faq .faq-right { flex: 2 1 480px; }
+#faq .faq-item { border-bottom: 1px solid #ddd; }
+#faq .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 18px 40px 18px 0; font-size: 18px; font-weight: 600; color: #333; cursor: pointer; position: relative; font-family: inherit; }
+#faq .faq-q::after { content: '+'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 26px; color: #9a8466; transition: transform 0.3s; }
+#faq .faq-item.open .faq-q::after { content: '\2212'; }
+#faq .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+#faq .faq-a p { margin: 0 0 18px; color: #555; line-height: 1.7; font-size: 16px; }
+@media (max-width: 700px) { #faq .faq-left h2 { font-size: 26px; } #faq .faq-q { font-size: 16px; } }
+</style>
 
+<section id="faq">
+  <div class="faq-wrap">
+    <div class="faq-left">
+      <h2>FAQs About <span>Home Interior Design</span></h2>
+    </div>
+    <div class="faq-right">
+
+      <div class="faq-item">
+        <button class="faq-q">1. Why do I need an interior designer?</button>
+        <div class="faq-a"><p>An interior designer plans every detail of your home, from layout and materials to lighting and furniture. Expert Interior takes care of everything, so your home looks beautiful, works well for your family, and stays within your budget.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">2. Why is Expert Interior perfect for your home interior design?</button>
+        <div class="faq-a"><p>We have been creating practical, beautiful homes since 2017. We promise work delivered on time, within your budget, and with quality you can see and feel.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">3. What services are included under home interior design?</button>
+        <div class="faq-a"><p>We offer complete home interiors, turnkey projects, smart home automation, and home construction. This includes 3D designs, carpentry, lighting, and final handover.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">4. How much does home interior cost?</button>
+        <div class="faq-a"><p>The cost depends on your home size, materials and design choices. Use our Free Estimate Calculator on this page to get an approximate cost, or contact us for a detailed quote.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">5. What will be the timeline for my project completion?</button>
+        <div class="faq-a"><p>Most projects take a few weeks to a few months depending on the size and scope. We share a clear timeline before starting and keep you updated with regular site updates.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('#faq .faq-q').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var item = btn.parentElement;
+    var ans = item.querySelector('.faq-a');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('#faq .faq-item').forEach(function (i) {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+  });
+});
+</script>
   <section id="contact" class="contact">
     <h3>Contact Us</h3>
     <p>Phone: 7004763857</p>
@@ -480,6 +548,9 @@
         <a href="https://www.facebook.com/profile.php?id=61580678597555" target="_blank" rel="noopener">
           <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg" alt="Facebook" style="width:36px; height:36px;">
         </a>
+        <a href="https://www.youtube.com/@expertinteriorofficial" target="_blank" rel="noopener">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube" style="width:36px;height:36px;">
+</a>
       </div>
     </div>
     <div id="consult-box"><h3>Get Free Consultation</h3><form class="enquiry" action="https://formspree.io/f/xnpvbkkz" method="POST"><label for="name-box">Your name</label><input type="text" id="name-box" name="name" required><label for="phone-box">Phone number</label><input type="tel" id="phone-box" name="phone" required><label for="email-box">Email (optional)</label><input type="email" id="email-box" name="email"><label for="work-box">What work do you need?</label><select id="work-box" name="work"><option>Home interior</option><option>Turnkey project</option><option>Modular kitchen</option><option>Wardrobe</option><option>Living room</option><option>Bedroom</option><option>False ceiling</option><option>TV unit</option><option>Pooja room</option><option>Kids room</option><option>Bathroom</option><option>Furniture</option><option>Lighting</option><option>Flooring</option><option>Epoxy flooring</option><option>Wall paneling</option><option>Office interior</option><option>Exterior design</option><option>Home automation</option><option>Home construction</option><option>Something else</option></select><label for="budget-box">Your budget</label><input type="text" id="budget-box" name="budget" placeholder="For example, 5 lakh"><label for="details-box">Anything else we should know?</label><textarea id="details-box" name="details" rows="3"></textarea><button type="submit">Get Free Consultation</button></form></div>
@@ -708,8 +779,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeConsult
 
 <script>
 /* ===== FREE ESTIMATE CALCULATOR ===== */
-/* Yahan se rate (Rs per sq ft) aur Google rating badal sakte hain */
-var GOOGLE_RATING = 5.0;   // apni Google rating yahan likhiye, jaise 4.7 ya 5.0
+//
+var GOOGLE_RATING = 5.0;  
 var EST_TIERS = [
   { key: 'normal',  name: 'Normal',  rate: 1100 },
   { key: 'premium', name: 'Premium', rate: 1600 },
