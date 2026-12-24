@@ -1033,5 +1033,79 @@ var KITCHEN_LAYOUT = { 'Straight': 10, 'L Shape': 14, 'U Shape': 18, 'Parallel':
   })();
 })();
 </script>
+  <div id="otp-box" style="display:none; margin-top:12px;">
+  <input type="text" id="otp-input" maxlength="6" placeholder="Enter 6 digit OTP" inputmode="numeric">
+  <button type="button" id="otp-verify-btn">Verify OTP</button>
+  <p id="otp-msg" style="color:#c00;"></p>
+</div>
+<div id="recaptcha-container"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAjBEkGBQZDTJaiHpNGEBw18oONSop1x1I",
+    authDomain: "expert-interior.firebaseapp.com",
+    projectId: "expert-interior",
+    appId: "1:650251243728:web:3985d06010615f08344ed5"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  auth.languageCode = "en";
+
+  let confirmationResult = null;
+  let onVerified = null;
+
+  window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "invisible" });
+
+  // Call this from your form or calculator. phone like 9876543210, callback runs only after OTP is correct.
+  window.startPhoneVerification = async function (phone, callback) {
+    const msg = document.getElementById("otp-msg");
+    msg.textContent = "";
+    onVerified = callback;
+    const full = phone.startsWith("+") ? phone : "+91" + phone.replace(/\D/g, "");
+    try {
+      confirmationResult = await signInWithPhoneNumber(auth, full, window.recaptchaVerifier);
+      document.getElementById("otp-box").style.display = "block";
+    } catch (e) {
+      msg.textContent = "Could not send OTP. Check the number and try again.";
+      console.error(e);
+    }
+  };
+
+  document.getElementById("otp-verify-btn").addEventListener("click", async () => {
+    const msg = document.getElementById("otp-msg");
+    const code = document.getElementById("otp-input").value.trim();
+    try {
+      await confirmationResult.confirm(code);
+      msg.textContent = "";
+      document.getElementById("otp-box").style.display = "none";
+      if (onVerified) onVerified();
+    } catch (e) {
+      msg.textContent = "Wrong OTP. Try again.";
+    }
+  });
+</script>
+  <script type="module">
+  const form = document.getElementById("hero-quote");
+  const phoneInput = form.querySelector('input[name="phone"]');
+  let verified = false;
+
+  form.addEventListener("submit", function (e) {
+    if (verified) return; // OTP already correct, let Formspree send the lead
+    e.preventDefault();
+    const phone = phoneInput.value;
+    if (phone.replace(/\D/g, "").length < 10) {
+      alert("Please enter a valid 10 digit phone number");
+      return;
+    }
+    window.startPhoneVerification(phone, function () {
+      verified = true;
+      form.submit(); // sends the lead to Formspree only after OTP is verified
+    });
+  });
+</script>
 </body>
 </html>
