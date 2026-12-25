@@ -1,5 +1,5 @@
-const CACHE_NAME = "expert-interior-v1";
-const FILES_TO_CACHE = [
+const CACHE_NAME = "expert-interior-v2";
+const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.json",
@@ -10,36 +10,41 @@ const FILES_TO_CACHE = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
+      return cache.addAll(PRECACHE_URLS);
+    }).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
+    caches.keys().then((names) => {
       return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
+        names
+          .filter((name) => name !== CACHE_NAME)
+          .map((name) => caches.delete(name))
       );
-    })
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") {
+    return;
+  }
+
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
-      .then((response) => {
-        const resClone = response.clone();
+      .then((networkResponse) => {
+        const responseClone = networkResponse.clone();
         caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, resClone);
+          cache.put(event.request, responseClone);
         });
-        return response;
+        return networkResponse;
       })
       .catch(() => {
         return caches.match(event.request);
