@@ -190,6 +190,12 @@
     @media (max-width: 520px) { .est-room { grid-template-columns: 1fr auto; } .est-room input.dim { grid-column: 1 / -1; } .est-card { padding: 20px; } .est-card h4 { font-size: 1.5rem; } }
   </style>
   <script async src="//www.instagram.com/embed.js"></script>
+  <link rel="manifest" href="manifest.json">
+<script>
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js");
+  });
+</script>
 </head>
 <body>
 
