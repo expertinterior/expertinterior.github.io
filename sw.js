@@ -1,4 +1,4 @@
-const CACHE_NAME = "expert-interior-v2";
+const CACHE_NAME = "expert-interior-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
