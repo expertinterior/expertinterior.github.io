@@ -1158,5 +1158,30 @@ var KITCHEN_LAYOUT = { 'Straight': 10, 'L Shape': 14, 'U Shape': 18, 'Parallel':
 
   start();
 </script>
+  <button id="installBtn" style="display:none;">
+  ऐप डाउनलोड करें
+</button>
+
+<script>
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'inline-block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    installBtn.style.display = 'none';
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installBtn.style.display = 'none';
+  });
+</script>
 </body>
 </html>
