@@ -188,6 +188,23 @@
     .est-note { font-size: 0.8rem; text-align: center; color: #6b5c48; margin-top: 14px; }
     .est-summary { background: #f5f3ef; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 10px; }
     @media (max-width: 520px) { .est-room { grid-template-columns: 1fr auto; } .est-room input.dim { grid-column: 1 / -1; } .est-card { padding: 20px; } .est-card h4 { font-size: 1.5rem; } }
+ #installBtn {
+  display: none;
+  margin: 20px auto;
+  padding: 14px 34px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #d4a85a, #c9973a);
+  color: #1f1a12;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(201,151,58,0.45);
+  transition: transform .2s;
+}
+#installBtn:hover {
+  transform: translateY(-2px);
+}
   </style>
   <script async src="//www.instagram.com/embed.js"></script>
   <link rel="manifest" href="manifest.json">
@@ -565,7 +582,9 @@ document.querySelectorAll('#faq .faq-q').forEach(function (btn) {
     <div id="consult-box"><h3>Get Free Consultation</h3><form class="enquiry" action="https://formspree.io/f/xnpvbkkz" method="POST"><label for="name-box">Your name</label><input type="text" id="name-box" name="name" required><label for="phone-box">Phone number</label><input type="tel" id="phone-box" name="phone" required><label for="email-box">Email (optional)</label><input type="email" id="email-box" name="email"><label for="work-box">What work do you need?</label><select id="work-box" name="work"><option>Home interior</option><option>Turnkey project</option><option>Modular kitchen</option><option>Wardrobe</option><option>Living room</option><option>Bedroom</option><option>False ceiling</option><option>TV unit</option><option>Pooja room</option><option>Kids room</option><option>Bathroom</option><option>Furniture</option><option>Lighting</option><option>Flooring</option><option>Epoxy flooring</option><option>Wall paneling</option><option>Office interior</option><option>Exterior design</option><option>Home automation</option><option>Home construction</option><option>Something else</option></select><label for="budget-box">Your budget</label><input type="text" id="budget-box" name="budget" placeholder="For example, 5 lakh"><label for="details-box">Anything else we should know?</label><textarea id="details-box" name="details" rows="3"></textarea><button type="submit">Get Free Consultation</button></form></div>
   </section>
   <div id="consult-modal" onclick="if(event.target===this)closeConsult()"><div id="consult-pop"><span id="consult-close" onclick="closeConsult()">&times;</span><h3>Get Free Consultation</h3><form class="enquiry" action="https://formspree.io/f/xnpvbkkz" method="POST"><label for="name-pop">Your name</label><input type="text" id="name-pop" name="name" required><label for="phone-pop">Phone number</label><input type="tel" id="phone-pop" name="phone" required><label for="email-pop">Email (optional)</label><input type="email" id="email-pop" name="email"><label for="work-pop">What work do you need?</label><select id="work-pop" name="work"><option>Home interior</option><option>Turnkey project</option><option>Modular kitchen</option><option>Wardrobe</option><option>Living room</option><option>Bedroom</option><option>False ceiling</option><option>TV unit</option><option>Pooja room</option><option>Kids room</option><option>Bathroom</option><option>Furniture</option><option>Lighting</option><option>Flooring</option><option>Epoxy flooring</option><option>Wall paneling</option><option>Office interior</option><option>Exterior design</option><option>Home automation</option><option>Home construction</option><option>Something else</option></select><label for="budget-pop">Your budget</label><input type="text" id="budget-pop" name="budget" placeholder="For example, 5 lakh"><label for="details-pop">Anything else we should know?</label><textarea id="details-pop" name="details" rows="3"></textarea><button type="submit">Get Free Consultation</button></form></div></div>
-
+<div id="installWrap" style="text-align: center;">
+  <button id="installBtn">Download App</button>
+</div>
   <footer>&copy; 2026 Expert Interior. All rights reserved.</footer>
   <div class="seo-words">Interior Designer, Interior Designer Near Me, Interior Design Near Me, Room Designer, Interior Decorator Near Me, Home Interior Designer, Bathroom Decor Ideas, Interior Decor, Interiors, Interior, Living Room Decor Ideas, Bedroom Decor Ideas, Office Interior Design, Wall Decor for Living Room, Living Room 3D Room Design, Living Room Decor, Virtual Interior Design, Kitchen Interior Design, Home Decor, Interior Design in Kolkata, Interior Design in Dhanbad, Interior Design in Muzaffarpur, Interior Design in Patna, Modular Kitchen, Modular Kitchen Design Near Me, 3D Modular Kitchen, 3 BHK Modular Design, 2 BHK Home Flat Design, Home Construction, Best Interior Design Kolkata, Best Interior Design Dhanbad, Expert Interior, Modular Kitchen in Dhanbad, Modular Kitchen in Patna.</div>
 
@@ -1158,10 +1177,7 @@ var KITCHEN_LAYOUT = { 'Straight': 10, 'L Shape': 14, 'U Shape': 18, 'Parallel':
 
   start();
 </script>
-  <button id="installBtn" style="display:none;">
-  download app
-</button>
-
+  
 <script>
   let deferredPrompt;
   const installBtn = document.getElementById('installBtn');
