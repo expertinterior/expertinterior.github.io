@@ -16,11 +16,12 @@ messaging.onBackgroundMessage((payload) => {
   const title = (payload.notification && payload.notification.title) || 'New notification';
   const options = {
     body: (payload.notification && payload.notification.body) || '',
-    icon: './icon-192.png'
+    icon: './icon-192.png',
+      badge: './badge.png'
   };
   self.registration.showNotification(title, options);
 });
-const CACHE_NAME = "expert-interior-v7";
+const CACHE_NAME = "expert-interior-v8";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
