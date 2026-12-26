@@ -1087,56 +1087,72 @@ var KITCHEN_LAYOUT = { 'Straight': 10, 'L Shape': 14, 'U Shape': 18, 'Parallel':
   });
 })();
 </script>
- <button id="notifyBtn">Enable notifications</button>
-<textarea id="tokenBox" rows="5" style="width:100%;display:none" readonly></textarea>
-<button id="copyBtn" style="display:none">Copy token</button>
+<div id="notifBanner" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;background:#fff;color:#222;padding:14px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.3);z-index:9999;font-family:sans-serif">
+  <div style="margin-bottom:10px">Get offers and updates as notifications?</div>
+  <button id="notifYes" style="padding:8px 16px;margin-right:8px">Yes, turn on</button>
+  <button id="notifNo" style="padding:8px 16px">Not now</button>
+</div>
 
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
   import { getMessaging, getToken, onMessage } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js';
+  import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
   const app = initializeApp({
-   apiKey: 'AIzaSyAjBEkGBQZDTJaiHpNGEBw18oONSop1x1I',
+    apiKey: 'AIzaSyAjBEkGBQZDTJaiHpNGEBw18oONSop1x1I',
     authDomain: 'expert-interior.firebaseapp.com',
     projectId: 'expert-interior',
     storageBucket: 'expert-interior.firebasestorage.app',
     messagingSenderId: '650251243728',
     appId: '1:650251243728:web:3985d06010615f08344ed5'
-  });
 
   const messaging = getMessaging(app);
+  const db = getFirestore(app);
+  const banner = document.getElementById('notifBanner');
 
-  document.getElementById('notifyBtn').addEventListener('click', async () => {
-    try {
-      const permission = await Notification.requestPermission();
-      if (permission !== 'granted') {
-        alert('Notification permission denied');
-        return;
-      }
-      const registration = await navigator.serviceWorker.register('sw.js');
-      const token = await getToken(messaging, {
-        vapidKey: 'BB1eM30yReosD3WVuEJhkpwYvH0e0XjNk0kK6Qg6oRTecj8JsUmAwHipOzQ3LcxtYijQid7KtjV0Iu2XaqTncBE',
-        serviceWorkerRegistration: registration
+  async function saveToken() {
+    const registration = await navigator.serviceWorker.register('sw.js');
+    const token = await getToken(messaging, {
+      vapidKey: 'BB1eM30yReosD3WVuEJhkpwYvH0e0XjNk0kK6Qg6oRTecj8JsUmAwHipOzQ3LcxtYijQid7KtjV0Iu2XaqTncBE',
+      serviceWorkerRegistration: registration
+    });
+    if (token) {
+      await setDoc(doc(db, 'tokens', token), {
+        token: token,
+        updatedAt: serverTimestamp(),
+        agent: navigator.userAgent
       });
-      const box = document.getElementById('tokenBox');
-      box.value = token;
-      box.style.display = 'block';
-      document.getElementById('copyBtn').style.display = 'inline-block';
-    } catch (err) {
-      alert('Error: ' + err.message);
     }
+  }
+
+  async function start() {
+    if (!('Notification' in window) || !('serviceWorker' in navigator)) return;
+    if (Notification.permission === 'granted') {
+      saveToken();
+      return;
+    }
+    if (Notification.permission === 'denied') return;
+    if (localStorage.getItem('notifAsked')) return;
+    setTimeout(() => { banner.style.display = 'block'; }, 3000);
+  }
+
+  document.getElementById('notifYes').addEventListener('click', async () => {
+    banner.style.display = 'none';
+    localStorage.setItem('notifAsked', '1');
+    const permission = await Notification.requestPermission();
+    if (permission === 'granted') saveToken();
   });
 
-  document.getElementById('copyBtn').addEventListener('click', () => {
-    const box = document.getElementById('tokenBox');
-    box.select();
-    navigator.clipboard.writeText(box.value);
-    alert('Token copied');
+  document.getElementById('notifNo').addEventListener('click', () => {
+    banner.style.display = 'none';
+    localStorage.setItem('notifAsked', '1');
   });
 
   onMessage(messaging, (payload) => {
     new Notification(payload.notification.title, { body: payload.notification.body });
   });
+
+  start();
 </script>
 </body>
 </html>
